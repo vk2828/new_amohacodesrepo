@@ -1,0 +1,550 @@
+// import React, { useState } from "react";
+// import { Link } from "react-router-dom";
+// import { FaUser, FaMoon, FaSun, FaBars, FaTimes } from "react-icons/fa";
+// import bigLogo from "../assets/big-logo.png";
+// import bgImage from "../assets/background.png";
+
+// interface NavbarProps {
+//   darkMode: boolean;
+//   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
+// }
+
+// const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode }) => {
+//   const [menuOpen, setMenuOpen] = useState(false);
+//   const [modalOpen, setModalOpen] = useState(false);
+
+//   const links = [
+//     { name: "Home", path: "/" },
+//     { name: "About", path: "/about" },
+//     { name: "Practice", path: "../pages/Algorithm.tsx" },
+//     { name: "Courses", path: "/courses" },
+//     { name: "Careers", path: "/careers" },
+//     { name: "Contact", path: "/contact" },
+//   ];
+
+//   return (
+//     <div
+//       className={`min-h-screen transition-colors duration-500 ${
+//         darkMode ? "bg-gray-900 text-white" : "bg-white text-black"
+//       }`}
+//       style={{
+//         backgroundImage: !darkMode ? `url(${bgImage})` : "none",
+//         backgroundSize: "cover",
+//         backgroundRepeat: "no-repeat",
+//         backgroundPosition: "center",
+//       }}
+//     >
+//       {/* Navbar */}
+//       <div className="absolute top-0 left-0 w-full z-20">
+//         <div className="container mx-auto flex justify-between items-center px-6 py-6 md:px-20">
+//           {/* LEFT: Logo */}
+//           <h1 className="text-2xl font-bold">
+//             <span style={{ color: "#6334B9" }}>Amoha</span> Codes
+//           </h1>
+
+//           {/* Center Nav Links (Desktop) */}
+//           <div className="hidden md:flex flex-1 justify-center items-center">
+//             <ul className="flex gap-6 font-inter text-lg">
+//               {links.map((link) => (
+//                 <li key={link.name}>
+//                   <Link
+//                     to={link.path}
+//                     className="cursor-pointer hover:text-purple-700"
+//                   >
+//                     {link.name}
+//                   </Link>
+//                 </li>
+//               ))}
+//             </ul>
+//           </div>
+
+//           {/* Right: Dark Mode + User Icon */}
+//           <div className="hidden md:flex items-center gap-4">
+//             {/* Dark Mode Toggle */}
+//             <div
+//               className={`w-12 h-6 rounded-full flex items-center p-1 cursor-pointer transition-all ${
+//                 darkMode ? "bg-yellow-400" : "bg-purple-700"
+//               }`}
+//               onClick={() => setDarkMode(!darkMode)}
+//             >
+//               <div
+//                 className={`w-5 h-5 rounded-full flex items-center justify-center text-xs transition-transform ${
+//                   darkMode
+//                     ? "translate-x-6 bg-yellow-400 text-black"
+//                     : "bg-[#1a084b] text-white"
+//                 }`}
+//               >
+//                 {darkMode ? <FaSun /> : <FaMoon />}
+//               </div>
+//             </div>
+
+//             {/* User Icon */}
+//             <button
+//               onClick={() => setModalOpen(true)}
+//               className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-purple-700 text-purple-700 hover:bg-purple-700 hover:text-white transition-colors"
+//             >
+//               <FaUser size={18} />
+//             </button>
+//           </div>
+
+//           {/* Mobile Hamburger */}
+//           <button
+//             className="md:hidden text-2xl"
+//             onClick={() => setMenuOpen(!menuOpen)}
+//           >
+//             {menuOpen ? <FaTimes /> : <FaBars />}
+//           </button>
+//         </div>
+
+//         {/* Mobile Menu */}
+//         {menuOpen && (
+//           <div className="md:hidden fixed inset-0 bg-white dark:bg-gray-900 text-black dark:text-white flex flex-col items-center justify-center space-y-6 z-50">
+//             {/* Close button */}
+//             <button
+//               className="absolute top-6 right-6 text-2xl text-black dark:text-white"
+//               onClick={() => setMenuOpen(false)}
+//             >
+//               <FaTimes />
+//             </button>
+
+//             {/* Links */}
+//             <ul className="flex flex-col items-center gap-6 font-inter text-lg">
+//               {links.map((link) => (
+//                 <li key={link.name}>
+//                   <Link
+//                     to={link.path}
+//                     onClick={() => setMenuOpen(false)}
+//                     className="cursor-pointer hover:text-purple-500"
+//                   >
+//                     {link.name}
+//                   </Link>
+//                 </li>
+//               ))}
+//             </ul>
+
+//             {/* Dark Mode + User */}
+//             <div className="flex items-center gap-6 mt-6">
+//               {/* Dark Mode */}
+//               <div
+//                 className={`w-12 h-6 rounded-full flex items-center p-1 cursor-pointer transition-all ${
+//                   darkMode ? "bg-yellow-400" : "bg-purple-700"
+//                 }`}
+//                 onClick={() => setDarkMode(!darkMode)}
+//               >
+//                 <div
+//                   className={`w-5 h-5 rounded-full flex items-center justify-center text-xs transition-transform ${
+//                     darkMode
+//                       ? "translate-x-6 bg-yellow-400 text-black"
+//                       : "bg-[#1a084b] text-white"
+//                   }`}
+//                 >
+//                   {darkMode ? <FaSun /> : <FaMoon />}
+//                 </div>
+//               </div>
+
+//               {/* User */}
+//               <button
+//                 onClick={() => {
+//                   setModalOpen(true);
+//                   setMenuOpen(false);
+//                 }}
+//                 className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-purple-700 text-purple-700 hover:bg-purple-700 hover:text-white transition-colors"
+//               >
+//                 <FaUser size={18} />
+//               </button>
+//             </div>
+//           </div>
+//         )}
+//       </div>
+
+//       {/* Hero Section (only for Home) */}
+//       <div
+//         id="home"
+//         className="flex flex-col items-center justify-center text-center min-h-screen px-4 py-10 mb-0"
+//       >
+//         <img
+//           src={bigLogo}
+//           alt="Big Logo"
+//           className="-mt-20 mb-0 w-4/5 md:w-3/5 lg:w-2/5 max-w-[900px] h-auto mx-auto transition-all duration-300"
+//           style={{ filter: darkMode ? "invert(1)" : "invert(0)" }}
+//         />
+//         <h2 className="text-2xl sm:text-3xl md:text-5xl -mt-20 mb-0">
+//           Welcome to <span style={{ color: "#6334B9" }}>Amoha Codes</span>
+//         </h2>
+//         <span className="font-ibarra text-base sm:text-lg md:text-2xl text-gray-600 dark:text-gray-300 mt-0">
+//           "Empowering Dreams Through Education"
+//         </span>
+//         <Link
+//           to="/practice"
+//           className="px-6 py-3 font-semibold rounded-lg shadow-lg hover:shadow-xl transition duration-300 mt-8"
+//           style={{
+//             backgroundColor: "#6334B9",
+//             color: "#fff",
+//           }}
+//         >
+//           Start Learning
+//         </Link>
+//       </div>
+
+//       {/* Modal */}
+//       {modalOpen && (
+//         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+//           <div className="bg-white dark:bg-gray-800 text-black dark:text-white rounded-2xl shadow-lg w-96 p-6 relative">
+//             {/* Close */}
+//             <button
+//               className="absolute top-4 right-4 text-xl"
+//               onClick={() => setModalOpen(false)}
+//             >
+//               <FaTimes />
+//             </button>
+
+//             <h2 className="text-2xl font-bold text-center mb-6">
+//               Login / Signup
+//             </h2>
+
+//             {/* Form */}
+//             <form className="flex flex-col gap-4">
+//               <input
+//                 type="email"
+//                 placeholder="Email"
+//                 className="p-3 rounded-lg border dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:outline-none"
+//               />
+//               <input
+//                 type="password"
+//                 placeholder="Password"
+//                 className="p-3 rounded-lg border dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:outline-none"
+//               />
+//               <button
+//                 type="submit"
+//                 className="bg-purple-700 text-white py-2 rounded-lg hover:bg-purple-800 transition"
+//               >
+//                 Continue
+//               </button>
+//             </form>
+
+//             <p className="text-center text-sm mt-4">
+//               Don’t have an account?{" "}
+//               <span className="text-purple-700 cursor-pointer">Sign Up</span>
+//             </p>
+//           </div>
+//         </div>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default Navbar;
+
+// import React, { useState } from "react";
+// import { Link } from "react-router-dom";
+// import { FaUser, FaMoon, FaSun, FaBars, FaTimes } from "react-icons/fa";
+
+// interface NavbarProps {
+//   darkMode: boolean;
+//   setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
+// }
+
+// const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode }) => {
+//   const [menuOpen, setMenuOpen] = useState(false);
+//   const [modalOpen, setModalOpen] = useState(false);
+
+//   const links = [
+//     { name: "Home", path: "/" },
+//     { name: "About", path: "/about" },
+//     { name: "Practice", path: "/practice" },
+//     { name: "Courses", path: "/courses" },
+//     { name: "Careers", path: "/careers" },
+//     { name: "Contact", path: "/contact" },
+//   ];
+
+//   return (
+//     <>
+//       {/* Navbar */}
+//       <div className="absolute top-0 left-0 w-full z-20">
+//         <div className="container mx-auto flex justify-between items-center px-6 py-6 md:px-20">
+//           {/* Logo */}
+//           <h1 className="text-2xl font-bold">
+//             <span style={{ color: "#6334B9" }}>Amoha</span> Codes
+//           </h1>
+
+//           {/* Desktop Links */}
+//           <div className="hidden md:flex flex-1 justify-center items-center">
+//             <ul className="flex gap-6 font-inter text-lg">
+//               {links.map((link) => (
+//                 <li key={link.name}>
+//                   <Link
+//                     to={link.path}
+//                     className="cursor-pointer hover:text-purple-700"
+//                   >
+//                     {link.name}
+//                   </Link>
+//                 </li>
+//               ))}
+//             </ul>
+//           </div>
+
+//           {/* Right Icons */}
+//           <div className="hidden md:flex items-center gap-4">
+//             {/* Dark Mode */}
+//             <div
+//               className={`w-12 h-6 rounded-full flex items-center p-1 cursor-pointer transition-all ${
+//                 darkMode ? "bg-yellow-400" : "bg-purple-700"
+//               }`}
+//               onClick={() => setDarkMode(!darkMode)}
+//             >
+//               <div
+//                 className={`w-5 h-5 rounded-full flex items-center justify-center text-xs transition-transform ${
+//                   darkMode
+//                     ? "translate-x-6 bg-yellow-400 text-black"
+//                     : "bg-[#1a084b] text-white"
+//                 }`}
+//               >
+//                 {darkMode ? <FaSun /> : <FaMoon />}
+//               </div>
+//             </div>
+
+//             {/* User Icon */}
+//             <button
+//               onClick={() => setModalOpen(true)}
+//               className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-purple-700 text-purple-700 hover:bg-purple-700 hover:text-white transition-colors"
+//             >
+//               <FaUser size={18} />
+//             </button>
+//           </div>
+
+//           {/* Mobile Hamburger */}
+//           <button
+//             className="md:hidden text-2xl"
+//             onClick={() => setMenuOpen(!menuOpen)}
+//           >
+//             {menuOpen ? <FaTimes /> : <FaBars />}
+//           </button>
+//         </div>
+
+//         {/* Mobile Menu */}
+//         {menuOpen && (
+//           <div className="md:hidden fixed inset-0 bg-white dark:bg-gray-900 text-black dark:text-white flex flex-col items-center justify-center space-y-6 z-50">
+//             <button
+//               className="absolute top-6 right-6 text-2xl"
+//               onClick={() => setMenuOpen(false)}
+//             >
+//               <FaTimes />
+//             </button>
+//             <ul className="flex flex-col items-center gap-6 font-inter text-lg">
+//               {links.map((link) => (
+//                 <li key={link.name}>
+//                   <Link
+//                     to={link.path}
+//                     onClick={() => setMenuOpen(false)}
+//                     className="cursor-pointer hover:text-purple-500"
+//                   >
+//                     {link.name}
+//                   </Link>
+//                 </li>
+//               ))}
+//             </ul>
+//           </div>
+//         )}
+//       </div>
+
+//       {/* Modal */}
+//       {modalOpen && (
+//         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+//           <div className="bg-white dark:bg-gray-800 text-black dark:text-white rounded-2xl shadow-lg w-96 p-6 relative">
+//             <button
+//               className="absolute top-4 right-4 text-xl"
+//               onClick={() => setModalOpen(false)}
+//             >
+//               <FaTimes />
+//             </button>
+//             <h2 className="text-2xl font-bold text-center mb-6">
+//               Login / Signup
+//             </h2>
+//             <form className="flex flex-col gap-4">
+//               <input
+//                 type="email"
+//                 placeholder="Email"
+//                 className="p-3 rounded-lg border dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:outline-none"
+//               />
+//               <input
+//                 type="password"
+//                 placeholder="Password"
+//                 className="p-3 rounded-lg border dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:outline-none"
+//               />
+//               <button
+//                 type="submit"
+//                 className="bg-purple-700 text-white py-2 rounded-lg hover:bg-purple-800 transition"
+//               >
+//                 Continue
+//               </button>
+//             </form>
+//             <p className="text-center text-sm mt-4">
+//               Don’t have an account?{" "}
+//               <span className="text-purple-700 cursor-pointer">Sign Up</span>
+//             </p>
+//           </div>
+//         </div>
+//       )}
+//     </>
+//   );
+// };
+
+// export default Navbar;
+
+
+
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { FaUser, FaMoon, FaSun, FaBars, FaTimes } from "react-icons/fa";
+
+interface NavbarProps {
+  darkMode: boolean;
+  setDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const links = [
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+    { name: "Practice", path: "/practice" }, // ✅ fixed
+    { name: "Courses", path: "/courses" },
+    { name: "Careers", path: "/careers" },
+    { name: "Contact", path: "/contact" },
+  ];
+
+  return (
+    <>
+      {/* Navbar */}
+      <div className="absolute top-0 left-0 w-full z-20">
+        <div className="container mx-auto flex justify-between items-center px-6 py-6 md:px-20">
+          {/* Logo */}
+          <h1 className="text-2xl font-bold">
+            <span style={{ color: "#6334B9" }}>Amoha</span> Codes
+          </h1>
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex flex-1 justify-center items-center">
+            <ul className="flex gap-6 font-inter text-lg">
+              {links.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.path}
+                    className="cursor-pointer hover:text-purple-700"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right Icons */}
+          <div className="hidden md:flex items-center gap-4">
+            {/* Dark Mode */}
+            <div
+              className={`w-12 h-6 rounded-full flex items-center p-1 cursor-pointer transition-all ${
+                darkMode ? "bg-yellow-400" : "bg-purple-700"
+              }`}
+              onClick={() => setDarkMode(!darkMode)}
+            >
+              <div
+                className={`w-5 h-5 rounded-full flex items-center justify-center text-xs transition-transform ${
+                  darkMode
+                    ? "translate-x-6 bg-yellow-400 text-black"
+                    : "bg-[#1a084b] text-white"
+                }`}
+              >
+                {darkMode ? <FaSun /> : <FaMoon />}
+              </div>
+            </div>
+
+            {/* User Icon */}
+            <button
+              onClick={() => setModalOpen(true)}
+              className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-purple-700 text-purple-700 hover:bg-purple-700 hover:text-white transition-colors"
+            >
+              <FaUser size={18} />
+            </button>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            className="md:hidden text-2xl"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <div className="md:hidden fixed inset-0 bg-white dark:bg-gray-900 text-black dark:text-white flex flex-col items-center justify-center space-y-6 z-50">
+            <button
+              className="absolute top-6 right-6 text-2xl"
+              onClick={() => setMenuOpen(false)}
+            >
+              <FaTimes />
+            </button>
+            <ul className="flex flex-col items-center gap-6 font-inter text-lg">
+              {links.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.path}
+                    onClick={() => setMenuOpen(false)}
+                    className="cursor-pointer hover:text-purple-500"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* Modal */}
+      {modalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white dark:bg-gray-800 text-black dark:text-white rounded-2xl shadow-lg w-96 p-6 relative">
+            <button
+              className="absolute top-4 right-4 text-xl"
+              onClick={() => setModalOpen(false)}
+            >
+              <FaTimes />
+            </button>
+            <h2 className="text-2xl font-bold text-center mb-6">
+              Login / Signup
+            </h2>
+            <form className="flex flex-col gap-4">
+              <input
+                type="email"
+                placeholder="Email"
+                className="p-3 rounded-lg border dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:outline-none"
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                className="p-3 rounded-lg border dark:border-gray-600 bg-gray-100 dark:bg-gray-700 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="bg-purple-700 text-white py-2 rounded-lg hover:bg-purple-800 transition"
+              >
+                Continue
+              </button>
+            </form>
+            <p className="text-center text-sm mt-4">
+              Don’t have an account?{" "}
+              <span className="text-purple-700 cursor-pointer">Sign Up</span>
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Navbar;
